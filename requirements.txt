@@ -1,6 +1,6 @@
 streamlit
-ultralytics
-opencv-python
+ultralytics>=8.4.0
+opencv-python-headless
 Pillow
 numpy
 pandas
