@@ -2,8 +2,6 @@
 
 An AI-powered wind turbine blade inspection prototype built using **YOLO26s, Python and Streamlit**. WindGuard AI detects potential surface defects in wind turbine blades from images and videos, helping demonstrate how computer vision can support wind turbine inspection workflows.
 
-\<p align="center">   \<img src="[https://img.shields.io/badge/Python-3.12-blue?logo=python](https://img.shields.io/badge/Python-3.12-blue?logo=python)" />   \<img src="[https://img.shields.io/badge/YOLO-Ultralytics-orange](https://img.shields.io/badge/YOLO-Ultralytics-orange)" />   \<img src="[https://img.shields.io/badge/Framework-Streamlit-red?logo=streamlit](https://img.shields.io/badge/Framework-Streamlit-red?logo=streamlit)" />   \<img src="[https://img.shields.io/badge/Status-Prototype-yellow](https://img.shields.io/badge/Status-Prototype-yellow)" /> \</p>
-
 ## Project Overview
 
 Wind turbines operate in challenging environmental conditions. Their blades can develop surface defects over time due to environmental exposure, contamination and material degradation.
