@@ -35,30 +35,33 @@ WindGuard AI uses a custom-trained YOLO26s object detection model to identify an
 
 ## Application Screenshots
 
-### Application Images
+### Application Interface
 
-![Image Detection](assets/UI_1.png)
-![Image Detection](assets/UI_2.png)
+![WindGuard AI - Main Interface](assets/UI_1.png)
+
+![WindGuard AI - Detection Interface](assets/UI_2.png)
 
 ### Image Detection
 
-![Image Detection](assets/image_prediction.png)
+![WindGuard AI - Image Detection](assets/image_prediction.png)
 
 ### Video Detection
 
-- Note:- The above video was generated using AI as no appropriate video was available so results vary due to synthetic video
+**Note:** The demonstration below uses an AI-generated synthetic video because a suitable real-world video was unavailable. Detection results on synthetic footage may differ from those on real-world turbine footage.
 
-![Video Detection](assets/video_prediction.mp4)
+![WindGuard AI - Video Detection Demo](assets/video_prediction.gif)
+
+[Watch or download the full video](assets/video_prediction.mp4)
 
 ### Detection Results
 
 Example of the detection interface and its results.
 
-![Detection Results](assets/detection_results.png)
+![WindGuard AI - Detection Results](assets/detection_results.png)
 
 ## Model Predictions
 
-The following examples show predictions made by the trained YOLO26s model on test dataset images.
+The following examples show predictions made by the trained YOLO26s model on images from the held-out test dataset.
 
 | Prediction 1 | Prediction 2 |
 |---|---|
@@ -82,7 +85,7 @@ The model was evaluated on the held-out test dataset.
 | Recall | 75.50% |
 | mAP@50 | 77.23% |
 | mAP@50–95 | 49.39% |
-| Test inference time | 7.8 ms/image |
+| Test inference time | 7.8 ms/image (RTX 4050 GPU) |
 
 ### Class-wise mAP@50
 
@@ -93,7 +96,9 @@ The model was evaluated on the held-out test dataset.
 | Erosion | 62.9% |
 | Pollution | 84.1% |
 
-**Note:** The dirt class had only 15 instances in the test set, so its 100% score should be interpreted cautiously. Performance on real-world images may differ from the test dataset.
+**Note:** The dirt class had only 15 instances in the test set, so its 100% score should be interpreted cautiously. These metrics represent performance on the available test dataset and do not guarantee equivalent real-world performance.
+
+The reported inference time was measured locally using an NVIDIA RTX 4050 GPU. Performance may differ on other hardware, including the CPU-based cloud deployment.
 
 ## Training Results
 
@@ -120,7 +125,8 @@ The model was evaluated on the held-out test dataset.
 | GFLOPs | 20.8 |
 | Number of classes | 4 |
 | Best checkpoint | `YOLO26s_V9/weights/best.pt` |
-| Training epochs | Early-stopped at epoch 76 (maximum 80) |
+| Maximum training epochs | 80 |
+| Actual training epochs | 76 (early stopping) |
 
 ## Dataset
 
@@ -146,26 +152,33 @@ The dataset contains annotations for the four defect categories supported by the
 ## Project Structure
 
 ```text
-Wind Turbine Detection/
+WindGuard/
 │
 ├── models/
+│
 ├── YOLO26s_V9/
 │   └── weights/
 │       └── best.pt
 │
 ├── assets/
 │   ├── image_prediction.png
-│   ├── video_prediction.png
+│   ├── video_prediction.gif
+│   ├── video_prediction.mp4
 │   ├── detection_results.png
+│   │
+│   ├── UI_1.png
+│   ├── UI_2.png
+│   │
 │   ├── test_prediction_1.png
 │   ├── test_prediction_2.png
 │   ├── test_prediction_3.png
 │   ├── test_prediction_4.png
 │   ├── test_prediction_5.png
 │   ├── test_prediction_6.png
-│   ├── confusion_matrix.svgg
+│   │
+│   ├── confusion_matrix.svg
 │   ├── results.svg
-│   └── PR_curve.svgg
+│   └── BoxPR_curve.svg
 │
 ├── app.py
 ├── model.ipynb
@@ -175,7 +188,7 @@ Wind Turbine Detection/
 └── README.md
 ```
 
-*The dataset, local environment files, and training outputs may be kept locally and excluded from the public repository.*
+*The local dataset, environment files, and training outputs may be excluded from the public repository. The trained `best.pt` checkpoint must be available at the specified path for the application to run.*
 
 ## Run Locally
 
@@ -195,11 +208,13 @@ python -m venv venv
 Activate it:
 
 **Windows**
+
 ```bash
 venv\Scripts\activate
 ```
 
 **Linux/macOS**
+
 ```bash
 source venv/bin/activate
 ```
@@ -210,7 +225,17 @@ source venv/bin/activate
 pip install -r requirements.txt
 ```
 
-### 4. Run the Streamlit application
+### 4. Verify the model checkpoint
+
+Ensure that the trained model file exists at:
+
+```text
+YOLO26s_V9/weights/best.pt
+```
+
+The application requires this checkpoint to perform inference.
+
+### 5. Run the Streamlit application
 
 ```bash
 streamlit run app.py
@@ -224,6 +249,7 @@ The application will open in your browser.
 - Some defect categories may be harder to detect than others.
 - The dirt class has limited test-set examples, so its reported score needs further validation.
 - Performance on real-world turbine images may differ due to lighting, weather, camera angle, and image quality.
+- Synthetic video demonstrations do not establish real-world detection performance.
 - This project is an AI-assisted detection tool and should not replace professional turbine inspection.
 
 ## Future Improvements
