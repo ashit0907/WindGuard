@@ -35,17 +35,20 @@ WindGuard AI uses a custom-trained YOLO26s object detection model to identify an
 
 ## Application Screenshots
 
-### Image Detection
+### Application Images
 
-Upload an image and let WindGuard AI identify potential blade defects.
+![Image Detection](assets/UI_1.png)
+![Image Detection](assets/UI_2.png)
+
+### Image Detection
 
 ![Image Detection](assets/image_prediction.png)
 
 ### Video Detection
 
-Process a video and visualize detected defects in the frames.
+- Note:- The above video was generated using AI as no appropriate video was available so results vary due to synthetic video
 
-![Video Detection](assets/video_prediction.png)
+![Video Detection](assets/video_prediction.mp4)
 
 ### Detection Results
 
@@ -96,15 +99,15 @@ The model was evaluated on the held-out test dataset.
 
 ### Confusion Matrix
 
-![Confusion Matrix](assets/confusion_matrix.png)
+![Confusion Matrix](assets/confusion_matrix.svg)
 
 ### Training Performance
 
-![Training Results](assets/results.png)
+![Training Results](assets/results.svg)
 
 ### Precision-Recall Curve
 
-![Precision Recall Curve](assets/PR_curve.png)
+![Precision Recall Curve](assets/BoxPR_curve.svg)
 
 ## Model Details
 
@@ -160,9 +163,9 @@ Wind Turbine Detection/
 │   ├── test_prediction_4.png
 │   ├── test_prediction_5.png
 │   ├── test_prediction_6.png
-│   ├── confusion_matrix.png
-│   ├── results.png
-│   └── PR_curve.png
+│   ├── confusion_matrix.svgg
+│   ├── results.svg
+│   └── PR_curve.svgg
 │
 ├── app.py
 ├── model.ipynb
