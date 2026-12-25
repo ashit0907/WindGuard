@@ -1,0 +1,49 @@
+
+# Python
+__pycache__/
+*.py[cod]
+
+# Virtual environments
+venv/
+.venv/
+env/
+ENV/
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Dataset
+wind-turbine-9/
+dataset/
+datasets/
+
+# YOLO validation and training runs
+runs/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# IDE
+.vscode/
+.idea/
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs and temporary files
+*.log
+*.tmp
+temp/
+tmp/
+
+# Python packaging
+build/
+dist/
+*.egg-info/
+
+# Optional: uncomment to ignore all model weights
+# *.pt
