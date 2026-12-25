@@ -1,132 +1,186 @@
-# WindGuard AI – Wind Turbine Defect Detection
+# WindGuard AI — Wind Turbine Defect Detection
 
-An AI-powered wind turbine blade inspection prototype built using **YOLO26s, Python and Streamlit**. WindGuard AI detects potential surface defects in wind turbine blades from images and videos, helping demonstrate how computer vision can support wind turbine inspection workflows.
+An AI-powered wind turbine blade defect detection system built using **YOLO26s, Python, and Streamlit**. WindGuard AI detects and identifies four types of blade defects from images and videos using computer vision.
+
+## Live Demo
+
+**Try the application:** [WindGuard AI — Streamlit App](https://windguard-kcahqgjqqzy5dbvsuakqtu.streamlit.app/)
 
 ## Project Overview
 
-Wind turbines operate in challenging environmental conditions. Their blades can develop surface defects over time due to environmental exposure, contamination and material degradation.
+Wind turbines operate in challenging environmental conditions. Their blades can develop defects such as physical damage, erosion, dirt accumulation, and pollution. Detecting these defects early can help support maintenance planning and reduce the risk of further deterioration.
 
-Traditional inspection methods can require significant manual effort. WindGuard AI explores the use of deep learning and computer vision to automatically identify potential blade defects.
+WindGuard AI uses a custom-trained YOLO26s object detection model to identify and locate these defects in uploaded images and videos.
 
-The project uses a custom-trained YOLO26s object detection model and a Streamlit interface that allows users to upload images or videos and visualize detected defects.
+## Features
 
-## Key Features
+- Image-based defect detection
+- Video-based defect detection
+- Detection of four defect categories
+- Bounding boxes and confidence scores
+- Adjustable detection confidence threshold
+- Class-wise detection counts
+- Annotated image and video outputs
+- Downloadable detection results
+- Interactive Streamlit web interface
 
-- **Image Detection:** Upload turbine images and identify potential defects.
-- **Video Detection:** Process uploaded videos frame by frame.
-- **Four Defect Categories:** Detects damage, dirt, erosion and pollution.
-- **Confidence Threshold Control:** Adjust detection sensitivity.
-- **Bounding Box Visualization:** View predicted defect locations.
-- **Detection Summary:** Display detected classes and confidence scores.
-- **Download Results:** Download annotated images and processed videos.
+## Supported Defect Classes
 
-## Defect Categories
-
-| Class     | Description                         |
-| --------- | ----------------------------------- |
-| Damage    | Visible surface damage              |
-| Dirt      | Dirt accumulation on blade surfaces |
-| Erosion   | Surface degradation and erosion     |
-| Pollution | Surface contamination and deposits  |
-
-## Model Information
-
-| Property             | Details                    |
-| -------------------- | -------------------------- |
-| Model                | YOLO26s                    |
-| Framework            | Ultralytics                |
-| Parameters           | 9,466,728                  |
-| GFLOPs               | 20.8                       |
-| Number of Classes    | 4                          |
-| Training Hardware    | NVIDIA RTX 4050 Laptop GPU |
-| Training Environment | Python 3.12, PyTorch       |
-| Dataset              | DTU Wind Turbine Dataset   |
-
-### Dataset
-
-The model was trained using the [DTU Wind Turbine Dataset](https://universe.roboflow.com/dtu-4hha9/wind-turbine-mpcbv).
-
-The dataset contains annotated turbine images organized into training, validation and testing subsets.
-
-The four detection classes are:
-
-- Damage
-- Dirt
-- Erosion
-- Pollution
-
-## Model Performance
-
-The following results were obtained during evaluation on the held-out test split.
-
-| Metric         |  Test Result |
-| -------------- | -----------: |
-| Precision      |       77.31% |
-| Recall         |       75.50% |
-| mAP\@50        |       77.23% |
-| mAP\@50–95     |       49.39% |
-| Inference Time | 7.8 ms/image |
-
-### Per-Class mAP\@50
-
-| Defect Category | mAP\@50 |
-| --------------- | ------: |
-| Damage          |   61.9% |
-| Dirt            |  100.0% |
-| Erosion         |   62.9% |
-| Pollution       |   84.1% |
-
-*Note: The dirt class had only 15 instances in the test split, so its reported score should not be interpreted as evidence of robust generalisation.*
+| Class | Description |
+|---|---|
+| `damage` | Visible physical damage to the blade |
+| `dirt` | Dirt or dust accumulation |
+| `erosion` | Surface deterioration or erosion |
+| `pollution` | Pollution-related surface contamination |
 
 ## Application Screenshots
 
-Add your own prediction screenshots below to demonstrate the application.
-
 ### Image Detection
 
-\<!-- Replace the image paths with your actual screenshots. -->
+Upload an image and let WindGuard AI identify potential blade defects.
 
-
+![Image Detection](assets/image_prediction.png)
 
 ### Video Detection
 
+Process a video and visualize detected defects in the frames.
 
+![Video Detection](assets/video_prediction.png)
 
 ### Detection Results
 
+Example of the detection interface and its results.
 
+![Detection Results](assets/detection_results.png)
+
+## Model Predictions
+
+The following examples show predictions made by the trained YOLO26s model on test dataset images.
+
+| Prediction 1 | Prediction 2 |
+|---|---|
+| ![Prediction 1](assets/test_prediction_1.png) | ![Prediction 2](assets/test_prediction_2.png) |
+
+| Prediction 3 | Prediction 4 |
+|---|---|
+| ![Prediction 3](assets/test_prediction_3.png) | ![Prediction 4](assets/test_prediction_4.png) |
+
+| Prediction 5 | Prediction 6 |
+|---|---|
+| ![Prediction 5](assets/test_prediction_5.png) | ![Prediction 6](assets/test_prediction_6.png) |
+
+## Model Performance
+
+The model was evaluated on the held-out test dataset.
+
+| Metric | Result |
+|---|---:|
+| Precision | 77.31% |
+| Recall | 75.50% |
+| mAP@50 | 77.23% |
+| mAP@50–95 | 49.39% |
+| Test inference time | 7.8 ms/image |
+
+### Class-wise mAP@50
+
+| Defect Class | mAP@50 |
+|---|---:|
+| Damage | 61.9% |
+| Dirt | 100.0% |
+| Erosion | 62.9% |
+| Pollution | 84.1% |
+
+**Note:** The dirt class had only 15 instances in the test set, so its 100% score should be interpreted cautiously. Performance on real-world images may differ from the test dataset.
+
+## Training Results
+
+### Confusion Matrix
+
+![Confusion Matrix](assets/confusion_matrix.png)
+
+### Training Performance
+
+![Training Results](assets/results.png)
+
+### Precision-Recall Curve
+
+![Precision Recall Curve](assets/PR_curve.png)
+
+## Model Details
+
+| Property | Details |
+|---|---|
+| Model | YOLO26s |
+| Framework | Ultralytics |
+| Task | Object Detection |
+| Parameters | 9,466,728 |
+| GFLOPs | 20.8 |
+| Number of classes | 4 |
+| Best checkpoint | `YOLO26s_V9/weights/best.pt` |
+| Training epochs | Early-stopped at epoch 76 (maximum 80) |
+
+## Dataset
+
+The project uses the **DTU Wind Turbine dataset** hosted on Roboflow Universe.
+
+- Dataset: [Wind Turbine Dataset — Roboflow Universe](https://universe.roboflow.com/dtu-4hha9/wind-turbine-mpcbv)
+- Dataset splits: Training, Validation, and Testing
+- Annotation format: YOLO
+
+The dataset contains annotations for the four defect categories supported by the model.
+
+## Tech Stack
+
+- Python
+- PyTorch
+- Ultralytics YOLO26
+- OpenCV
+- Streamlit
+- NumPy
+- Pandas
+- Pillow
 
 ## Project Structure
 
 ```text
-WindGuard-AI/
+Wind Turbine Detection/
+│
+├── models/
+├── YOLO26s_V9/
+│   └── weights/
+│       └── best.pt
+│
+├── assets/
+│   ├── image_prediction.png
+│   ├── video_prediction.png
+│   ├── detection_results.png
+│   ├── test_prediction_1.png
+│   ├── test_prediction_2.png
+│   ├── test_prediction_3.png
+│   ├── test_prediction_4.png
+│   ├── test_prediction_5.png
+│   ├── test_prediction_6.png
+│   ├── confusion_matrix.png
+│   ├── results.png
+│   └── PR_curve.png
 │
 ├── app.py
 ├── model.ipynb
 ├── requirements.txt
-├── README.md
+├── packages.txt
 ├── .gitignore
-│
-├── YOLO26s_V9/
-│   ├── weights/
-│   │   └── best.pt
-│   └── training visuals/
-│
-└── assets/
-    ├── image_prediction.png
-    ├── video_prediction.png
-    └── detection_results.png
+└── README.md
 ```
 
-The training dataset and temporary training outputs are excluded from the repository to avoid unnecessary storage requirements.
+*The dataset, local environment files, and training outputs may be kept locally and excluded from the public repository.*
 
-## Installation and Setup
+## Run Locally
 
 ### 1. Clone the repository
 
 ```bash
-git clone YOUR_REPOSITORY_URL
-cd WindGuard-AI
+git clone https://github.com/ashit0907/WindGuard.git
+cd WindGuard
 ```
 
 ### 2. Create a virtual environment
@@ -137,14 +191,12 @@ python -m venv venv
 
 Activate it:
 
-**Windows:**
-
+**Windows**
 ```bash
 venv\Scripts\activate
 ```
 
-**Linux/macOS:**
-
+**Linux/macOS**
 ```bash
 source venv/bin/activate
 ```
@@ -155,7 +207,7 @@ source venv/bin/activate
 pip install -r requirements.txt
 ```
 
-### 4. Run the application
+### 4. Run the Streamlit application
 
 ```bash
 streamlit run app.py
@@ -163,51 +215,28 @@ streamlit run app.py
 
 The application will open in your browser.
 
-## Technologies Used
+## Limitations
 
-- **Python** – Core programming language.
-- **YOLO26s** – Object detection model.
-- **Ultralytics** – Model training and inference.
-- **PyTorch** – Deep learning framework.
-- **Streamlit** – Interactive web application.
-- **OpenCV** – Video processing and frame handling.
-- **NumPy** – Numerical operations.
-- **Pandas** – Detection result organization.
-- **Pillow** – Image processing.
+- Model performance depends on the quality and diversity of the training data.
+- Some defect categories may be harder to detect than others.
+- The dirt class has limited test-set examples, so its reported score needs further validation.
+- Performance on real-world turbine images may differ due to lighting, weather, camera angle, and image quality.
+- This project is an AI-assisted detection tool and should not replace professional turbine inspection.
 
-## Limitations and Future Improvements
+## Future Improvements
 
-WindGuard AI is currently an experimental prototype and has not been validated for operational wind turbine maintenance.
-
-Some limitations identified during testing include:
-
-- Performance variation on real-world images from different sources.
-- Lower detection confidence on images outside the training distribution.
-- Occasional false-positive and missed detections.
-- Differences in camera angles, lighting and defect appearance.
-
-### Planned Improvements
-
-- Expand the training dataset with diverse real-world RGB inspection images.
-- Improve generalisation across different inspection environments.
-- Investigate confidence calibration and false-positive reduction.
-- Fine-tune the model using additional verified defect annotations.
-- Perform more extensive independent real-world evaluation.
-
-## Important Disclaimer
-
-WindGuard AI is a computer vision demonstration project, not a certified industrial inspection system.
-
-Its predictions should not be treated as professional engineering assessments or used as the sole basis for maintenance decisions. Real-world deployment would require extensive validation, expert verification and safety testing.
+- Expand the dataset with more real-world turbine images.
+- Improve detection performance for damage and erosion.
+- Evaluate the model on additional independent datasets.
+- Explore deployment on edge devices for field inspection.
+- Add defect severity estimation and maintenance reporting.
 
 ## Author
 
 **Ashit**
 
-Student | AI/ML & Computer Vision Enthusiast
-
-This project was developed as a practical exploration of deep learning, object detection, model evaluation and application development.
+GitHub: [@ashit0907](https://github.com/ashit0907)
 
 ---
 
-*Built with Python, YOLO26s and Streamlit.*
+If you find this project interesting, consider giving the repository a star!
